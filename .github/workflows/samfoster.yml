@@ -1,0 +1,25 @@
+name: Deploy Project to Our Servers
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  FTP-Deploy-Action:
+    name: FTP Deployment to Client Server
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      # ➤ Deploy to Client Server
+      - name: Deploy to Client Server
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ftp.softvencefsd.xyz
+          username: samfosterbrown@samfosterbrown.softvencefsd.xyz
+          password: CYHK$4wnYnz32o9O
+          protocol: ftp
